@@ -1,0 +1,231 @@
+﻿problem_resolve flow  {
+       http://optiplex5040/svn/problem_resolve ⇒
+       http://312archx64d3/git/git-svn-bridge/problem_resolve_bridge.git:master ⇒
+       http://312archx64d3/git/problem_resolve.git:master ⇒
+       http://dell2wyse5070/git/problem_resolve.git:master ⇒ br_svn  ⇒
+       http://312archx64d3/git/problem_resolve.git:br_svn  ⇒
+       http://312archx64d3/git/git-svn-bridge/problem_resolve_bridge.git:master  ⇒
+       http://optiplex5040/svn/problem_resolve
+}
+
+20260604 {
+	# 312archx64d3
+	cd /mnt/repo/312archx64d3_git/git-svn-bridge
+	git svn clone http://optiplex5040/svn/problem_resolve  -A ../authors-transform.txt  -s --prefix=svn/   --trunk=/ --branches='' --tags='' --stdlayout problem_resolve_bridge.git {
+		hint: Using 'master' as the name for the initial branch. This default branch name
+		hint: is subject to change. To configure the initial branch name to use in all
+		hint: of your new repositories, which will suppress this warning, call:
+		hint:
+		hint:   git config --global init.defaultBranch <name>
+		hint:
+		hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+		hint: 'development'. The just-created branch can be renamed via this command:
+		hint:
+		hint:   git branch -m <name>
+		Initialized empty Git repository in /mnt/repo/312archx64d3_git/git-svn-bridge/problem_resolve_bridge.git/.git/
+		Authentication realm: <http://optiplex5040:80> svn repos
+		Password for 'jin':
+		W: --branches/-b not specified
+		W: --tags/-t not specified
+			A       README.md
+			A       SUMMARY.md
+			A       eBook/2.1_dns.md
+			A       eBook/directory.md
+			A       eBook/preface.md
+			A       eBook/xxx.md
+		r1 = 41a59de1267c7c057a628c7ebad18323788e8653 (refs/remotes/svn/trunk)
+			D       SUMMARY.md
+			D       eBook/2.1_dns.md
+			D       eBook/directory.md
+			D       eBook/preface.md
+			D       eBook/xxx.md
+			D       eBook/
+			D       README.md
+			A       book_home/README.md
+			A       book_home/SUMMARY.md
+			A       book_home/eBook/2.1_dns.md
+			A       book_home/eBook/directory.md
+			A       book_home/eBook/preface.md
+			A       book_home/eBook/xxx.md
+		W: -empty_dir: README.md
+		W: -empty_dir: SUMMARY.md
+		W: -empty_dir: eBook
+		r2 = e1c425877f0f65fb3f7b029f635e676d52062e65 (refs/remotes/svn/trunk)
+			A       .gitattributes
+		r3 = 542a1d621b99d6b797edb655cec36fac7a6737de (refs/remotes/svn/trunk)
+		Checked out HEAD:
+		  http://optiplex5040/svn/problem_resolve r3
+
+	}
+	
+	cd /mnt/repo/312archx64d3_git/
+	git init --bare /mnt/repo/312archx64d3_git/problem_resolve.git
+	chown -R http:http problem_resolve.git
+
+	cd /mnt/repo/312archx64d3_git/git-svn-bridge/problem_resolve_bridge.git
+	git remote add origin http://312archx64d3/git/problem_resolve.git
+	git push -u origin master
+	
+	# dell2wyse5070
+	cd /mnt/repo/dell2wyse5070_git
+	git clone --bare http://312archx64d3/git/problem_resolve.git
+	chown -R http:http problem_resolve.git
+
+	cd /mnt/repo/dell2wyse5070_git/problem_resolve.git
+	git fetch --all
+	# git reset --hard origin/master
+	# git fetch origin master:master
+	git update-ref refs/heads/master refs/remotes/origin/master
+	
+	git remote add github https://github.com/xjzj/problem_resolve.git
+	git push -u github master
+
+	# 312archx64d1
+	cd /home/jin/source/github
+	git clone https://github.com/xjzj/problem_resolve.git
+	
+	git remote add dell2wyse5070 http://dell2wyse5070/git/problem_resolve.git
+	git remote -v {
+		dell2wyse5070   http://dell2wyse5070/git/problem_resolve.git (fetch)
+		dell2wyse5070   http://dell2wyse5070/git/problem_resolve.git (push)
+		origin  https://github.com/xjzj/problem_resolve.git (fetch)
+		origin  https://github.com/xjzj/problem_resolve.git (push)
+	}
+	git fetch dell2wyse5070 {
+		remote: Enumerating objects: 14, done.
+		remote: Counting objects: 100% (14/14), done.
+		remote: Compressing objects: 100% (13/13), done.
+		remote: Total 14 (delta 0), reused 14 (delta 0), pack-reused 0 (from 0)
+		Unpacking objects: 100% (14/14), 2.86 KiB | 2.86 MiB/s, done.
+		From http://dell2wyse5070/git/problem_resolve
+		 * [new branch]      master     -> dell2wyse5070/master
+	}
+	git branch -r {
+		  dell2wyse5070/master
+		  origin/HEAD -> origin/main
+		  origin/main
+	}
+	git push origin dell2wyse5070/master:main --force {
+		Username for 'https://github.com': xjzj
+		Password for 'https://xjzj@github.com':    ←输入 Token ★★★
+		Enumerating objects: 14, done.
+		Counting objects: 100% (14/14), done.
+		Delta compression using up to 2 threads
+		Compressing objects: 100% (13/13), done.
+		Writing objects: 100% (14/14), 2.87 KiB | 2.88 MiB/s, done.
+		Total 14 (delta 0), reused 10 (delta 0), pack-reused 0
+		To https://github.com/xjzj/problem_resolve.git
+		 + 18ddef0...542a1d6 dell2wyse5070/master -> main (forced update)
+		[jin@312archx64d1 problem_resolve]$ pwd
+		/home/jin/source/github/problem_resolve
+	}
+	
+	cd  /media/gitbook/problem_resolvegit remote -v {
+		origin  http://dell2wyse5070/git/problem_resolve.git (fetch)
+		origin  http://dell2wyse5070/git/problem_resolve.git (push)
+	}
+	git status {
+		On branch master
+		Your branch is up to date with 'origin/master'.
+
+		Changes not staged for commit:
+		  (use "git add <file>..." to update what will be committed)
+		  (use "git restore <file>..." to discard changes in working directory)
+			modified:   book_home/README.md
+			modified:   book_home/SUMMARY.md
+			modified:   book_home/eBook/2.1_dns.md
+			modified:   book_home/eBook/directory.md
+			modified:   book_home/eBook/preface.md
+			modified:   book_home/eBook/xxx.md
+
+		Untracked files:
+		  (use "git add <file>..." to include in what will be committed)
+			book_home/eBook/1.1.1_debian.md
+			book_home/eBook/1.1.2_archlinux.md
+			book_home/eBook/1.2.1_grub.md
+			book_home/eBook/1.2.2_keepalived.md
+			book_home/eBook/1.2.3_tftp.md
+			book_home/eBook/1.2.4_dhcpd.md
+			book_home/eBook/3.1_qemu_kvm.md
+			gitbook_output/
+
+		no changes added to commit (use "git add" and/or "git commit -a")
+	}
+	git add book_home
+	git status {
+		On branch master
+		Your branch is up to date with 'origin/master'.
+
+		Changes to be committed:
+		  (use "git restore --staged <file>..." to unstage)
+			modified:   book_home/README.md
+			modified:   book_home/SUMMARY.md
+			new file:   book_home/eBook/1.1.1_debian.md
+			new file:   book_home/eBook/1.1.2_archlinux.md
+			new file:   book_home/eBook/1.2.1_grub.md
+			new file:   book_home/eBook/1.2.2_keepalived.md
+			new file:   book_home/eBook/1.2.3_tftp.md
+			new file:   book_home/eBook/1.2.4_dhcpd.md
+			modified:   book_home/eBook/2.1_dns.md
+			new file:   book_home/eBook/3.1_qemu_kvm.md
+			modified:   book_home/eBook/directory.md
+			modified:   book_home/eBook/preface.md
+			modified:   book_home/eBook/xxx.md
+
+		Untracked files:
+		  (use "git add <file>..." to include in what will be committed)
+			gitbook_output/
+	}
+	git commit -m "add debian archlinux grub keepalived tftp dhcpd dns qemu_kvm" {
+		[master 66e5b33] add debian archlinux grub keepalived tftp dhcpd dns qemu_kvm
+		 13 files changed, 263 insertions(+), 21 deletions(-)
+		 mode change 100644 => 100755 book_home/README.md
+		 mode change 100644 => 100755 book_home/SUMMARY.md
+		 create mode 100755 book_home/eBook/1.1.1_debian.md
+		 create mode 100755 book_home/eBook/1.1.2_archlinux.md
+		 create mode 100755 book_home/eBook/1.2.1_grub.md
+		 create mode 100755 book_home/eBook/1.2.2_keepalived.md
+		 create mode 100755 book_home/eBook/1.2.3_tftp.md
+		 create mode 100755 book_home/eBook/1.2.4_dhcpd.md
+		 mode change 100644 => 100755 book_home/eBook/2.1_dns.md
+		 create mode 100755 book_home/eBook/3.1_qemu_kvm.md
+		 mode change 100644 => 100755 book_home/eBook/directory.md
+		 mode change 100644 => 100755 book_home/eBook/preface.md
+		 mode change 100644 => 100755 book_home/eBook/xxx.md
+	}
+	git push origin --all {
+		Enumerating objects: 22, done.
+		Counting objects: 100% (22/22), done.
+		Delta compression using up to 2 threads
+		Compressing objects: 100% (15/15), done.
+		Writing objects: 100% (15/15), 5.23 KiB | 2.62 MiB/s, done.
+		Total 15 (delta 1), reused 0 (delta 0), pack-reused 0
+		To http://dell2wyse5070/git/problem_resolve.git
+		   542a1d6..66e5b33  master -> master
+	}
+	
+	cd /home/jin/source/github/problem_resolve
+	git fetch dell2wyse5070 {
+		remote: Enumerating objects: 22, done.
+		remote: Counting objects: 100% (22/22), done.
+		remote: Compressing objects: 100% (15/15), done.
+		remote: Total 15 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+		Unpacking objects: 100% (15/15), 5.21 KiB | 1.74 MiB/s, done.
+		From http://dell2wyse5070/git/problem_resolve
+		   542a1d6..66e5b33  master     -> dell2wyse5070/master
+	}
+	git push origin dell2wyse5070/master:main --force {
+		Username for 'https://github.com': xjzj
+		Password for 'https://xjzj@github.com':
+		Enumerating objects: 22, done.
+		Counting objects: 100% (22/22), done.
+		Delta compression using up to 2 threads
+		Compressing objects: 100% (15/15), done.
+		Writing objects: 100% (15/15), 5.23 KiB | 2.62 MiB/s, done.
+		Total 15 (delta 1), reused 0 (delta 0), pack-reused 0
+		remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+		To https://github.com/xjzj/problem_resolve.git
+		   542a1d6..66e5b33  dell2wyse5070/master -> main
+	}
+
+}
