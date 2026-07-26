@@ -13,3 +13,9 @@
     - 第2.1章：[DNS关联](eBook/2.1_dns.md)
 - 第三部分：其他工具
     - 第3.1章：[qemu+kvm关联](eBook/3.1_qemu_kvm.md)
+- 第四部分：语言类别
+    - 第 4.1 章：C/C++
+        - 4.1.1：[vc编译错误](eBook/vc_compile_err.md)
+- 第五部分：Windows系统
+   - 第 5.1 章：[Windows目录](eBook/windows_dir.md)
+
